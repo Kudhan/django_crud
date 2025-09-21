@@ -1,0 +1,24 @@
+<h1>My Trips</h1>
+
+{% if user.is_authenticated %}
+  <p>
+    Welcome, {{ user.username }}!
+    <form action="{% url 'logout' %}" method="post" style="display:inline;">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+  </p>
+{% else %}
+  <p>
+    You are not logged in.
+    <a href="{% url 'login' %}">Login</a>
+  </p>
+{% endif %}
+
+<ul>
+  {% for trip in trips %}
+    <li>{{ trip.country }} - {{ trip.start_date }} to {{ trip.end_date }}</li>
+  {% empty %}
+    <li>No trips available.</li>
+  {% endfor %}
+</ul>
