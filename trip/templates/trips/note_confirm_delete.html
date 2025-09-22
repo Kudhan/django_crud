@@ -1,0 +1,18 @@
+{% extends "trips/base.html" %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white p-6 rounded shadow">
+    <h1 class="text-2xl font-bold text-primary mb-4">Delete Note</h1>
+    <p>Are you sure you want to delete the note: <strong>{{ object.name }}</strong>?</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+            Confirm Delete
+        </button>
+        <a href="{% url 'trip_detail' object.trip.pk %}" class="ml-4 text-gray-700 hover:underline">
+            Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}
